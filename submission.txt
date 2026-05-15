@@ -1,0 +1,20 @@
+Submission - ETL Pipeline Fashion Studio Competitor Analysis
+
+Nama: Mohammad Naufal Maulana
+Email: cdcc459d6y1669@student.devacademy.id
+
+Deskripsi:
+ETL pipeline sederhana untuk mengambil, membersihkan, dan menyimpan data produk 
+kompetitor dari website Fashion Studio (https://fashion-studio.dicoding.dev/).
+
+Fitur:
+- Extract: Web scraping 50 halaman (1000 data) dengan timestamp
+- Transform: Konversi harga USD ke IDR (Rp16.000), pembersihan data
+- Load: Simpan ke CSV dan Google Sheets
+- Error handling di setiap fungsi
+- Unit test dengan coverage 86%
+
+Cara menjalankan:
+1. Install dependencies: pip install -r requirements.txt
+2. Jalankan ETL pipeline: python main.py
+3. Jalankan unit test: python -m pytest tests/ --cov=utils --cov-report=term-missing -v

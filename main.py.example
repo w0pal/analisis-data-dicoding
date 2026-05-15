@@ -1,0 +1,60 @@
+"""
+Main ETL Pipeline
+Orchestrates the Extract, Transform, and Load phases.
+"""
+
+from utils.extract import scrape_main
+from utils.transform import transform_data
+from utils.load import save_to_csv, save_to_google_sheets
+
+
+# ============================================================
+# CONFIGURATION — Fill in your Google Sheets Spreadsheet ID
+# ============================================================
+# The Spreadsheet ID is the long string in the Google Sheets URL:
+# https://docs.google.com/spreadsheets/d/<SPREADSHEET_ID>/edit
+SPREADSHEET_ID = "your-spreadsheet-id-here"
+GOOGLE_SHEETS_CREDENTIALS = "google-sheets-api.json"
+
+
+def run_etl():
+    """Run the complete ETL pipeline."""
+    print("=" * 60)
+    print("  ETL Pipeline - Fashion Studio Competitor Analysis")
+    print("=" * 60)
+
+    # === EXTRACT ===
+    print("\n[PHASE 1] EXTRACT - Scraping data from Fashion Studio...")
+    print("-" * 60)
+    raw_data = scrape_main()
+    print(f"[EXTRACT DONE] {len(raw_data)} products scraped.\n")
+
+    # === TRANSFORM ===
+    print("[PHASE 2] TRANSFORM - Cleaning and transforming data...")
+    print("-" * 60)
+    clean_df = transform_data(raw_data)
+    print(f"[TRANSFORM DONE] {len(clean_df)} clean records.\n")
+
+    # === LOAD ===
+    print("[PHASE 3] LOAD - Saving data to repositories...")
+    print("-" * 60)
+
+    # 1. Save to CSV
+    save_to_csv(clean_df, "products.csv")
+
+    # 2. Save to Google Sheets
+    try:
+        save_to_google_sheets(clean_df, SPREADSHEET_ID, GOOGLE_SHEETS_CREDENTIALS)
+    except Exception as e:
+        print(f"[WARNING] Google Sheets save skipped: {e}")
+
+    print(f"\n[LOAD DONE] Data saved successfully.")
+    print("=" * 60)
+    print("  ETL Pipeline completed!")
+    print("=" * 60)
+
+    return clean_df
+
+
+if __name__ == "__main__":
+    run_etl()

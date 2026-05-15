@@ -1,0 +1,6 @@
+*env
+__pycache__/
+.pytest_cache
+google-sheets-api.json
+main.py
+*zip
